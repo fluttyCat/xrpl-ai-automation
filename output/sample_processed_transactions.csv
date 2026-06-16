@@ -1,0 +1,2 @@
+processed_at,tx_hash,sender,receiver,amount,destination_tag,ledger_index,status,ai_summary
+2026-06-16T00:00:00Z,SAMPLE_HASH,rSenderExample,rReceiverExample,25 XRP,12345,12345678,COMPLETED,"Summary: Payment detected. Risk/Review Note: Check destination tag and repeated sender behavior. Next Action: Save and review if amount is unusual."

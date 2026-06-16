@@ -1,0 +1,24 @@
+flowchart TD
+    A[XRPL API account_tx] --> B{Success?}
+
+    B -->|Yes| C[Normalize Payment Transaction]
+    C --> D[Save Transaction as PENDING]
+    D --> E[OpenAI Review Summary]
+    E --> F[Save Final Result]
+    F --> G[Send to Slack / Telegram / CRM]
+    G --> H[Mark COMPLETED]
+
+    B -->|Rate Limit| I[Wait 60s]
+    I --> A
+
+    B -->|Timeout| J[Retry with Backoff]
+    J --> A
+
+    B -->|Invalid Response| K[Save Raw Error]
+    K --> L[Dead Letter Queue]
+
+    E -->|AI Timeout/Error| M[Retry AI Step]
+    M --> E
+    M -->|Failed After Retries| L
+
+    L --> N[Send Alert]
